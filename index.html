@@ -1,3 +1,4 @@
+<html>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -5,156 +6,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Estatísticas</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #111; color: #fff; padding-bottom: 90px; --cor: #2563eb; }
-  body.B { --cor: #dc2626; } body.J { --cor: #16a34a; }
-  .tabs { display: flex; position: sticky; top: 0; z-index: 5; }
-  .tabs button { flex: 1; height: 60px; border: 4px solid #111; font-size: 15px; font-weight: 800; color: #fff; opacity: .4; padding: 0 2px; }
-  .tabs button.on { opacity: 1; border-color: #fff; }
-  #bA { background: #2563eb; } #bB { background: #dc2626; } #bJ { background: #16a34a; }
-  .lista, #jogadores { padding: 8px; }
-  .linha { display: flex; align-items: center; gap: 8px; background: #222; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
-  .nome { flex: 1; font-size: 16px; }
-  .num { width: 46px; text-align: center; font-size: 30px; font-weight: 800; }
-  .linha button { width: 56px; height: 56px; border: none; border-radius: 12px; font-size: 30px; font-weight: 800; color: #fff; background: #444; }
-  .linha .mais { background: var(--cor); }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 10px; background: #111; border-top: 1px solid #333; }
-  footer button { flex: 1; height: 50px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff; background: #334155; }
-  footer .danger { background: #7f1d1d; }
-  input { font-size: 16px; }
-  .add { display: flex; gap: 8px; margin-bottom: 10px; }
-  .add input { flex: 1; min-width: 0; padding: 12px; border-radius: 10px; border: none; background: #222; color: #fff; }
-  .add button, .peq { padding: 0 16px; height: 46px; border: none; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; font-size: 15px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .chip { min-width: 52px; height: 48px; padding: 0 12px; border-radius: 24px; border: 2px solid #444; background: #222; color: #fff; font-size: 16px; font-weight: 700; }
-  .chip.on { background: #16a34a; border-color: #fff; }
-  .cab { background: #1b2a1f; border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .cab b { flex: 1; font-size: 18px; }
-  .cab label { font-size: 14px; color: #94a3b8; }
-  .cab input { width: 70px; padding: 10px; border-radius: 8px; border: none; background: #222; color: #fff; text-align: center; }
-  .peq.red { background: #7f1d1d; height: 40px; }
-  .vazio { color: #94a3b8; padding: 10px; }
-  #resumo { display: none; padding: 8px; }
-  .dados { display: grid; gap: 8px; margin-bottom: 12px; }
-  .dados label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
-  .dados input { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #222; color: #fff; }
-  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pdf { width: 100%; height: 50px; margin: 8px 0 12px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-size: 16px; font-weight: 700; }
-  .cabecalho { display: none; }
-  h2 { font-size: 15px; color: #cbd5e1; margin: 18px 0 6px; }
-  .rolar { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  td, th { padding: 10px 6px; border-bottom: 1px solid #333; text-align: center; font-size: 16px; }
-  td:first-child, th:first-child { text-align: left; }
-  #tabela th:nth-child(2) { color: #60a5fa; } #tabela th:nth-child(3) { color: #f87171; }
-  #tabJ td, #tabJ th { font-size: 14px; padding: 8px 5px; }
-  .leg { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+input { user-select: text; -webkit-user-select: text; }
+body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #111; color: #fff; padding-bottom: 90px; --cor: #2563eb; }
+body.B { --cor: #dc2626; } body.J { --cor: #16a34a; }
+.tabs { display: flex; position: sticky; top: 0; z-index: 5; }
+.tabs button { flex: 1; height: 60px; border: 4px solid #111; font-size: 15px; font-weight: 800; color: #fff; opacity: .4; padding: 0 2px; }
+.tabs button.on { opacity: 1; border-color: #fff; }
+#bA { background: #2563eb; } #bB { background: #dc2626; } #bJ { background: #16a34a; }
+.lista, #jogadores { padding: 8px; }
+.grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.reg { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 46px; padding: 0 10px; border: none; border-radius: 10px; background: var(--cor); color: #fff; font-size: 13px; font-weight: 700; text-align: left; line-height: 1.1; }
+.reg:active { filter: brightness(1.3); transform: scale(.97); }
+.reg .n { min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: rgba(0,0,0,.35); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 10px; background: #111; border-top: 1px solid #333; }
+footer button { flex: 1; height: 50px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; color: #fff; background: #334155; }
+footer .desf { background: #b45309; }
+footer .danger { background: #7f1d1d; }
+input { font-size: 16px; }
+.add { display: flex; gap: 8px; margin-bottom: 10px; }
+.add input { flex: 1; min-width: 0; padding: 12px; border-radius: 10px; border: none; background: #222; color: #fff; }
+.add button, .peq { padding: 0 16px; height: 46px; border: none; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { min-width: 52px; height: 44px; padding: 0 12px; border-radius: 22px; border: 2px solid #444; background: #222; color: #fff; font-size: 15px; font-weight: 700; }
+.chip.on { background: #16a34a; border-color: #fff; }
+.cab { background: #1b2a1f; border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cab b { flex: 1; font-size: 18px; }
+.cab label { font-size: 14px; color: #94a3b8; }
+.cab input { width: 70px; padding: 10px; border-radius: 8px; border: none; background: #222; color: #fff; text-align: center; }
+.peq.red { background: #7f1d1d; height: 40px; }
+.vazio { color: #94a3b8; padding: 10px; }
+#resumo { display: none; padding: 8px; }
+.dados { display: grid; gap: 8px; margin-bottom: 12px; }
+.dados label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
+.dados input { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #222; color: #fff; }
+.dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pdf { width: 100%; height: 50px; margin: 8px 0 12px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-size: 16px; font-weight: 700; }
+.cabecalho { display: none; }
+h2 { font-size: 15px; color: #cbd5e1; margin: 18px 0 6px; }
+.rolar { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 10px 6px; border-bottom: 1px solid #333; text-align: center; font-size: 16px; }
+td:first-child, th:first-child { text-align: left; }
+#tabela th:nth-child(2) { color: #60a5fa; } #tabela th:nth-child(3) { color: #f87171; }
+#tabJ td, #tabJ th { font-size: 14px; padding: 8px 5px; }
+.leg { font-size: 12px; color: #94a3b8; margin-top: 6px; }
 
-  @media print {
-    @page { size: A4 landscape; margin: 10mm; }
-    body { background: #fff; color: #000; padding: 0; }
-    .tabs, .lista, #jogadores, footer, .dados, .pdf { display: none !important; }
-    #resumo { display: block !important; padding: 0; }
-    .cabecalho { display: block; text-align: center; margin-bottom: 12px; }
-    .cabecalho h1 { font-size: 22px; margin: 0 0 4px; }
-    .cabecalho p { margin: 0; font-size: 14px; color: #444; }
-    h2, .leg { color: #000; }
-    .rolar { overflow: visible; }
-    td, th { border-bottom: 1px solid #bbb; color: #000 !important; padding: 5px 4px; font-size: 12px; }
-    #tabJ td, #tabJ th { font-size: 11px; padding: 4px 3px; }
-    th { border-bottom: 2px solid #000; }
-  }
+@media print {
+@page { size: A4 landscape; margin: 10mm; }
+body { background: #fff; color: #000; padding: 0; }
+.tabs, .lista, #jogadores, footer, .dados, .pdf { display: none !important; }
+#resumo { display: block !important; padding: 0; }
+.cabecalho { display: block; text-align: center; margin-bottom: 12px; }
+.cabecalho h1 { font-size: 22px; margin: 0 0 4px; }
+.cabecalho p { margin: 0; font-size: 14px; color: #444; }
+h2, .leg { color: #000; }
+.rolar { overflow: visible; }
+td, th { border-bottom: 1px solid #bbb; color: #000 !important; padding: 5px 4px; font-size: 12px; }
+#tabJ td, #tabJ th { font-size: 11px; padding: 4px 3px; }
+th { border-bottom: 2px solid #000; }
+}
 </style>
 </head>
 <body>
 <div class="tabs">
-  <button id="bA" class="on" onclick="escolher('A')">BEIRA-MAR</button>
-  <button id="bB" onclick="escolher('B')">FERMENTELOS</button>
-  <button id="bJ" onclick="escolher('J')">JOGADORES</button>
+<button id="bA" class="on" onclick="escolher('A')">BEIRA-MAR</button>
+<button id="bB" onclick="escolher('B')">FERMENTELOS</button>
+<button id="bJ" onclick="escolher('J')">JOGADORES</button>
 </div>
 
 <div class="lista" id="lista"></div>
 
 <div id="jogadores" style="display:none">
-  <div class="add">
-    <input type="text" id="novoJog" placeholder="Nome ou número da camisola">
-    <button onclick="addJog()">Adicionar</button>
-  </div>
-  <div id="painelJ"></div>
+<div class="add">
+<input type="text" id="novoJog" placeholder="Nome ou número da camisola">
+<button onclick="addJog()">Adicionar</button>
+</div>
+<div id="painelJ"></div>
 </div>
 
 <div id="resumo">
-  <div class="dados">
-    <div>
-      <label for="dataJogo">Data do jogo</label>
-      <input type="date" id="dataJogo" oninput="mudouDados()">
-    </div>
-    <div class="dois">
-      <div><label for="nomeA">Nome equipa A</label><input type="text" id="nomeA" placeholder="Beira-Mar" oninput="mudouDados()"></div>
-      <div><label for="nomeB">Nome equipa B</label><input type="text" id="nomeB" placeholder="Fermentelos" oninput="mudouDados()"></div>
-    </div>
-  </div>
-  <button class="pdf" onclick="window.print()">Exportar PDF</button>
-  <div class="cabecalho" id="cabecalho"></div>
-  <h2>Equipas</h2>
-  <table id="tabela"></table>
-  <div id="blocoJ">
-    <h2 id="tituloJ">Jogadores</h2>
-    <div class="rolar"><table id="tabJ"></table></div>
-    <div class="leg" id="legJ"></div>
-  </div>
+<div class="dados">
+<div>
+<label for="dataJogo">Data do jogo</label>
+<input type="date" id="dataJogo" oninput="mudouDados()">
+</div>
+<div class="dois">
+<div><label for="nomeA">Nome equipa A</label><input type="text" id="nomeA" placeholder="Beira-Mar" oninput="mudouDados()"></div>
+<div><label for="nomeB">Nome equipa B</label><input type="text" id="nomeB" placeholder="Fermentelos" oninput="mudouDados()"></div>
+</div>
+</div>
+<button class="pdf" onclick="window.print()">Exportar PDF</button>
+<div class="cabecalho" id="cabecalho"></div>
+<h2>Equipas</h2>
+<table id="tabela"></table>
+<div id="blocoJ">
+<h2 id="tituloJ">Jogadores</h2>
+<div class="rolar"><table id="tabJ"></table></div>
+<div class="leg" id="legJ"></div>
+</div>
 </div>
 
 <footer>
-  <button id="btnResumo" onclick="alternarResumo()">Resumo</button>
-  <button class="danger" onclick="limpar()">Novo jogo</button>
+<button id="btnResumo" onclick="alternarResumo()">Resumo</button>
+<button class="desf" id="btnDesf" onclick="desfazer()">Desfazer</button>
+<button class="danger" onclick="limpar()">Novo jogo</button>
 </footer>
 
 <script>
 const NOMES_PADRAO = { A: "Beira-Mar", B: "Fermentelos" };
 
 const ITENS = [
-  ["remates", "Remates"],
-  ["dentro", "Remate dentro da área"],
-  ["fora", "Remate fora da área"],
-  ["cantoDir", "Canto direito"],
-  ["cantoEsq", "Canto esquerdo"],
-  ["cruzDir", "Cruzamento c/ sucesso"],
-  ["cruzEsq", "Cruzamento s/ sucesso"],
-  ["faltaOf", "Falta sofrida"],
-  ["faltaDef", "Falta cometida"],
-  ["foraJogo", "Fora de jogo"],
-  ["amarelo", "Cartão amarelo"],
-  ["vermelho", "Cartão vermelho"],
-  ["recup", "Recuperações de bola"],
-  ["duelos", "Duelos ganhos"]
+["remates", "Remates"],
+["dentro", "Remate dentro da área"],
+["fora", "Remate fora da área"],
+["cantoDir", "Canto direito"],
+["cantoEsq", "Canto esquerdo"],
+["cruzDir", "Cruzamento c/ sucesso"],
+["cruzEsq", "Cruzamento s/ sucesso"],
+["faltaOf", "Falta sofrida"],
+["faltaDef", "Falta cometida"],
+["foraJogo", "Fora de jogo"],
+["amarelo", "Cartão amarelo"],
+["vermelho", "Cartão vermelho"],
+["recup", "Recuperações de bola"],
+["duelos", "Duelos ganhos"]
 ];
 
 // [id, nome, abreviatura para a tabela]
 const JITENS = [
-  ["golos", "Golos", "G"],
-  ["assist", "Assistências", "A"],
-  ["amarelo", "Cartão amarelo", "CA"],
-  ["vermelho", "Cartão vermelho", "CV"],
-  ["baliza", "Remates à baliza", "RB"],
-  ["foraR", "Remates para fora", "RF"],
-  ["crzOk", "Cruzamentos com sucesso", "C+"],
-  ["crzKo", "Cruzamentos sem sucesso", "C-"],
-  ["fGanha", "Faltas ganhas", "FG"],
-  ["fCom", "Faltas cometidas", "FC"],
-  ["recup", "Recuperações de bola", "Rec"],
-  ["perdas", "Perdas de bola", "Per"],
-  ["desarmes", "Desarmes ganhos", "Des"],
-  ["duelos", "Duelos ganhos", "Due"]
+["golos", "Golos", "G"],
+["assist", "Assistências", "A"],
+["amarelo", "Cartão amarelo", "CA"],
+["vermelho", "Cartão vermelho", "CV"],
+["baliza", "Remates à baliza", "RB"],
+["foraR", "Remates para fora", "RF"],
+["crzOk", "Cruzamentos com sucesso", "C+"],
+["crzKo", "Cruzamentos sem sucesso", "C-"],
+["fGanha", "Faltas ganhas", "FG"],
+["fCom", "Faltas cometidas", "FC"],
+["recup", "Recuperações de bola", "Rec"],
+["perdas", "Perdas de bola", "Per"],
+["desarmes", "Desarmes ganhos", "Des"],
+["duelos", "Duelos ganhos", "Due"]
 ];
 
 // o que soma automaticamente na Equipa A quando se regista no jogador
 const PARA_EQUIPA = {
-  amarelo: ["amarelo"], vermelho: ["vermelho"],
-  baliza: ["remates"], foraR: ["remates"],
-  crzOk: ["cruzDir"], crzKo: ["cruzEsq"],
-  fGanha: ["faltaOf"], fCom: ["faltaDef"],
-  recup: ["recup"], duelos: ["duelos"]
+amarelo: ["amarelo"], vermelho: ["vermelho"],
+baliza: ["remates"], foraR: ["remates"],
+crzOk: ["cruzDir"], crzKo: ["cruzEsq"],
+fGanha: ["faltaOf"], fCom: ["faltaDef"],
+recup: ["recup"], duelos: ["duelos"]
 };
 // estes dois também somam nos remates totais
 const SOMAM_REMATES = ["dentro", "fora"];
@@ -162,181 +165,206 @@ const SOMAM_REMATES = ["dentro", "fora"];
 const CHAVE = "stats_simples_v3";
 let dados = JSON.parse(localStorage.getItem(CHAVE) || "null") || { A: {}, B: {}, nomeA: "", nomeB: "", data: "" };
 dados.jog = dados.jog || [];
+dados.hist = dados.hist || [];
 let eq = "A", sel = null, resumoAberto = false;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function guardar() { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
 function nomeDe(e) { return dados["nome" + e] || NOMES_PADRAO[e]; }
 
+/* Cada toque fica no histórico como uma lista de alterações [alvo, id, quantidade],
+para o botão Desfazer anular tudo o que esse toque somou. */
+function registar(alts) {
+dados.hist.push(alts);
+if (dados.hist.length > 300) dados.hist.shift();
+}
+
+function aplicar(alt, sinal) {
+const [alvo, id, q] = alt;
+if (alvo === "A" || alvo === "B") {
+dados[alvo][id] = Math.max(0, (dados[alvo][id] || 0) + sinal * q);
+} else {
+// alvo = "J" + índice do jogador
+const j = dados.jog[parseInt(alvo.slice(1))];
+if (j) j.s[id] = Math.max(0, (j.s[id] || 0) + sinal * q);
+}
+}
+
+function desfazer() {
+const alts = dados.hist.pop();
+if (!alts) return;
+alts.forEach(a => aplicar(a, -1));
+guardar();
+refrescar();
+if (navigator.vibrate) navigator.vibrate(30);
+}
+
+function refrescar() {
+if (eq === "J") desenharJ(); else desenhar();
+atualizarDesf();
+}
+
+function atualizarDesf() {
+const b = document.getElementById("btnDesf");
+b.style.opacity = dados.hist.length ? 1 : .4;
+}
+
 /* ---------- equipas ---------- */
 function desenhar() {
-  const l = document.getElementById("lista");
-  l.innerHTML = "";
-  ITENS.forEach(([id, nome]) => {
-    const d = document.createElement("div");
-    d.className = "linha";
-    d.innerHTML = `<div class="nome">${nome}</div>
-      <button onclick="mexer('${id}',-1)">−</button>
-      <div class="num" id="n_${id}">${dados[eq][id] || 0}</div>
-      <button class="mais" onclick="mexer('${id}',1)">+</button>`;
-    l.appendChild(d);
-  });
+const l = document.getElementById("lista");
+l.innerHTML = `<div class="grelha">` + ITENS.map(([id, nome]) =>
+`<button class="reg" onclick="tocar('${id}')"><span>${nome}</span><span class="n">${dados[eq][id] || 0}</span></button>`
+).join("") + `</div>`;
+atualizarDesf();
 }
 
-function somarEq(e, id, d) {
-  const antes = dados[e][id] || 0;
-  const depois = Math.max(0, antes + d);
-  dados[e][id] = depois;
-  const el = document.getElementById("n_" + id);
-  if (el && e === eq) el.textContent = depois;
-  return depois - antes;
-}
-
-function mexer(id, d) {
-  const mudou = somarEq(eq, id, d);
-  if (mudou !== 0 && SOMAM_REMATES.includes(id)) somarEq(eq, "remates", mudou);
-  // faltas: a cometida de uma equipa é a sofrida da outra, e vice-versa
-  const outra = eq === "A" ? "B" : "A";
-  if (mudou !== 0 && id === "faltaDef") somarEq(outra, "faltaOf", mudou);
-  if (mudou !== 0 && id === "faltaOf") somarEq(outra, "faltaDef", mudou);
-  guardar();
-  if (navigator.vibrate) navigator.vibrate(15);
+function tocar(id) {
+const outra = eq === "A" ? "B" : "A";
+const alts = [[eq, id, 1]];
+if (SOMAM_REMATES.includes(id)) alts.push([eq, "remates", 1]);
+// faltas: a cometida de uma equipa é a sofrida da outra, e vice-versa
+if (id === "faltaDef") alts.push([outra, "faltaOf", 1]);
+if (id === "faltaOf") alts.push([outra, "faltaDef", 1]);
+alts.forEach(a => aplicar(a, 1));
+registar(alts);
+guardar();
+desenhar();
+if (navigator.vibrate) navigator.vibrate(15);
 }
 
 /* ---------- jogadores ---------- */
 function addJog() {
-  const i = document.getElementById("novoJog");
-  const n = i.value.trim();
-  if (!n) return;
-  dados.jog.push({ n: n, min: 0, s: {} });
-  sel = dados.jog.length - 1;
-  i.value = "";
-  guardar();
-  desenharJ();
+const i = document.getElementById("novoJog");
+const n = i.value.trim();
+if (!n) return;
+dados.jog.push({ n: n, min: 0, s: {} });
+sel = dados.jog.length - 1;
+i.value = "";
+guardar();
+desenharJ();
 }
 
 function escolherJ(i) { sel = i; desenharJ(); }
 
 function desenharJ() {
-  const p = document.getElementById("painelJ");
-  if (!dados.jog.length) { p.innerHTML = `<div class="vazio">Ainda não há jogadores. Escreve o nome ou o número e carrega em Adicionar.</div>`; return; }
-  let h = `<div class="chips">` + dados.jog.map((j, i) =>
-    `<button class="chip ${i === sel ? "on" : ""}" onclick="escolherJ(${i})">${esc(j.n)}</button>`).join("") + `</div>`;
-  if (sel !== null && dados.jog[sel]) {
-    const j = dados.jog[sel];
-    h += `<div class="cab"><b>${esc(j.n)}</b>
-      <label for="minJ">Minutos</label><input type="number" inputmode="numeric" min="0" id="minJ" value="${j.min || 0}" oninput="mudarMin(this.value)">
-      <button class="peq red" onclick="removerJ()">Remover</button></div>`;
-    h += JITENS.map(([id, nome]) => `<div class="linha"><div class="nome">${nome}</div>
-      <button onclick="mexerJ('${id}',-1)">−</button>
-      <div class="num">${j.s[id] || 0}</div>
-      <button class="mais" onclick="mexerJ('${id}',1)">+</button></div>`).join("");
-  } else {
-    h += `<div class="vazio">Carrega num jogador para registar.</div>`;
-  }
-  p.innerHTML = h;
+const p = document.getElementById("painelJ");
+atualizarDesf();
+if (!dados.jog.length) { p.innerHTML = `<div class="vazio">Ainda não há jogadores. Escreve o nome ou o número e carrega em Adicionar.</div>`; return; }
+let h = `<div class="chips">` + dados.jog.map((j, i) =>
+`<button class="chip ${i === sel ? "on" : ""}" onclick="escolherJ(${i})">${esc(j.n)}</button>`).join("") + `</div>`;
+if (sel !== null && dados.jog[sel]) {
+const j = dados.jog[sel];
+h += `<div class="cab"><b>${esc(j.n)}</b>
+<label for="minJ">Minutos</label><input type="number" inputmode="numeric" min="0" id="minJ" value="${j.min || 0}" oninput="mudarMin(this.value)">
+<button class="peq red" onclick="removerJ()">Remover</button></div>`;
+h += `<div class="grelha">` + JITENS.map(([id, nome]) =>
+`<button class="reg" onclick="tocarJ('${id}')"><span>${nome}</span><span class="n">${j.s[id] || 0}</span></button>`
+).join("") + `</div>`;
+} else {
+h += `<div class="vazio">Carrega num jogador para registar.</div>`;
+}
+p.innerHTML = h;
 }
 
-function mexerJ(id, d) {
-  const j = dados.jog[sel];
-  const antes = j.s[id] || 0;
-  const depois = Math.max(0, antes + d);
-  const mudou = depois - antes;
-  j.s[id] = depois;
-  if (mudou !== 0 && PARA_EQUIPA[id]) PARA_EQUIPA[id].forEach(t => somarEq("A", t, mudou));
-  // falta cometida pelo jogador = sofrida pela equipa B; falta ganha = cometida pela equipa B
-  if (mudou !== 0 && id === "fCom") somarEq("B", "faltaOf", mudou);
-  if (mudou !== 0 && id === "fGanha") somarEq("B", "faltaDef", mudou);
-  guardar();
-  desenharJ();
-  if (navigator.vibrate) navigator.vibrate(15);
+function tocarJ(id) {
+const alts = [["J" + sel, id, 1]];
+if (PARA_EQUIPA[id]) PARA_EQUIPA[id].forEach(t => alts.push(["A", t, 1]));
+// falta cometida pelo jogador = sofrida pela equipa B; falta ganha = cometida pela equipa B
+if (id === "fCom") alts.push(["B", "faltaOf", 1]);
+if (id === "fGanha") alts.push(["B", "faltaDef", 1]);
+alts.forEach(a => aplicar(a, 1));
+registar(alts);
+guardar();
+desenharJ();
+if (navigator.vibrate) navigator.vibrate(15);
 }
 
 function mudarMin(v) { dados.jog[sel].min = Math.max(0, parseInt(v) || 0); guardar(); }
 
 function removerJ() {
-  if (!confirm("Remover este jogador? Os totais da equipa não mudam.")) return;
-  dados.jog.splice(sel, 1);
-  sel = null;
-  guardar();
-  desenharJ();
+if (!confirm("Remover este jogador? Os totais da equipa não mudam.")) return;
+dados.jog.splice(sel, 1);
+dados.hist = []; // os índices dos jogadores mudaram, por isso o histórico limpa-se
+sel = null;
+guardar();
+desenharJ();
 }
 
 /* ---------- ecrãs ---------- */
 function atualizarTabs() {
-  document.getElementById("bA").textContent = nomeDe("A").toUpperCase();
-  document.getElementById("bB").textContent = nomeDe("B").toUpperCase();
+document.getElementById("bA").textContent = nomeDe("A").toUpperCase();
+document.getElementById("bB").textContent = nomeDe("B").toUpperCase();
 }
 
 function mostrar() {
-  const j = eq === "J";
-  document.getElementById("lista").style.display = (!resumoAberto && !j) ? "block" : "none";
-  document.getElementById("jogadores").style.display = (!resumoAberto && j) ? "block" : "none";
-  document.getElementById("resumo").style.display = resumoAberto ? "block" : "none";
-  document.getElementById("btnResumo").textContent = resumoAberto ? "Voltar" : "Resumo";
+const j = eq === "J";
+document.getElementById("lista").style.display = (!resumoAberto && !j) ? "block" : "none";
+document.getElementById("jogadores").style.display = (!resumoAberto && j) ? "block" : "none";
+document.getElementById("resumo").style.display = resumoAberto ? "block" : "none";
+document.getElementById("btnResumo").textContent = resumoAberto ? "Voltar" : "Resumo";
 }
 
 function escolher(e) {
-  eq = e;
-  resumoAberto = false;
-  document.body.classList.toggle("B", e === "B");
-  document.body.classList.toggle("J", e === "J");
-  ["A", "B", "J"].forEach(x => document.getElementById("b" + x).classList.toggle("on", x === e));
-  mostrar();
-  if (e === "J") desenharJ(); else desenhar();
+eq = e;
+resumoAberto = false;
+document.body.classList.toggle("B", e === "B");
+document.body.classList.toggle("J", e === "J");
+["A", "B", "J"].forEach(x => document.getElementById("b" + x).classList.toggle("on", x === e));
+mostrar();
+if (e === "J") desenharJ(); else desenhar();
 }
 
 function dataBonita(iso) {
-  if (!iso) return "";
-  const [a, m, d] = iso.split("-");
-  return d + "/" + m + "/" + a;
+if (!iso) return "";
+const [a, m, d] = iso.split("-");
+return d + "/" + m + "/" + a;
 }
 
 function desenharResumo() {
-  const data = dataBonita(dados.data);
-  document.getElementById("cabecalho").innerHTML =
-    `<h1>${esc(nomeDe("A"))} vs ${esc(nomeDe("B"))}</h1>` + (data ? `<p>${data}</p>` : "");
-  let h = `<tr><th></th><th>${esc(nomeDe("A"))}</th><th>${esc(nomeDe("B"))}</th></tr>`;
-  ITENS.forEach(([id, nome]) => {
-    h += `<tr><td>${nome}</td><td>${dados.A[id] || 0}</td><td>${dados.B[id] || 0}</td></tr>`;
-  });
-  document.getElementById("tabela").innerHTML = h;
+const data = dataBonita(dados.data);
+document.getElementById("cabecalho").innerHTML =
+`<h1>${esc(nomeDe("A"))} vs ${esc(nomeDe("B"))}</h1>` + (data ? `<p>${data}</p>` : "");
+let h = `<tr><th></th><th>${esc(nomeDe("A"))}</th><th>${esc(nomeDe("B"))}</th></tr>`;
+ITENS.forEach(([id, nome]) => {
+h += `<tr><td>${nome}</td><td>${dados.A[id] || 0}</td><td>${dados.B[id] || 0}</td></tr>`;
+});
+document.getElementById("tabela").innerHTML = h;
 
-  const bloco = document.getElementById("blocoJ");
-  if (!dados.jog.length) { bloco.style.display = "none"; return; }
-  bloco.style.display = "block";
-  document.getElementById("tituloJ").textContent = "Jogadores - " + nomeDe("A");
-  let t = `<tr><th>Jogador</th><th>Min</th>` + JITENS.map(x => `<th>${x[2]}</th>`).join("") + `</tr>`;
-  dados.jog.forEach(j => {
-    t += `<tr><td>${esc(j.n)}</td><td>${j.min || 0}</td>` + JITENS.map(x => `<td>${j.s[x[0]] || 0}</td>`).join("") + `</tr>`;
-  });
-  document.getElementById("tabJ").innerHTML = t;
-  document.getElementById("legJ").textContent = "Min: minutos. " + JITENS.map(x => x[2] + ": " + x[1]).join(", ") + ".";
+const bloco = document.getElementById("blocoJ");
+if (!dados.jog.length) { bloco.style.display = "none"; return; }
+bloco.style.display = "block";
+document.getElementById("tituloJ").textContent = "Jogadores - " + nomeDe("A");
+let t = `<tr><th>Jogador</th><th>Min</th>` + JITENS.map(x => `<th>${x[2]}</th>`).join("") + `</tr>`;
+dados.jog.forEach(j => {
+t += `<tr><td>${esc(j.n)}</td><td>${j.min || 0}</td>` + JITENS.map(x => `<td>${j.s[x[0]] || 0}</td>`).join("") + `</tr>`;
+});
+document.getElementById("tabJ").innerHTML = t;
+document.getElementById("legJ").textContent = "Min: minutos. " + JITENS.map(x => x[2] + ": " + x[1]).join(", ") + ".";
 }
 
 function mudouDados() {
-  dados.data = document.getElementById("dataJogo").value;
-  dados.nomeA = document.getElementById("nomeA").value.trim();
-  dados.nomeB = document.getElementById("nomeB").value.trim();
-  guardar();
-  atualizarTabs();
-  desenharResumo();
+dados.data = document.getElementById("dataJogo").value;
+dados.nomeA = document.getElementById("nomeA").value.trim();
+dados.nomeB = document.getElementById("nomeB").value.trim();
+guardar();
+atualizarTabs();
+desenharResumo();
 }
 
 function alternarResumo() {
-  resumoAberto = !resumoAberto;
-  if (resumoAberto) desenharResumo();
-  mostrar();
-  window.scrollTo(0, 0);
+resumoAberto = !resumoAberto;
+if (resumoAberto) desenharResumo();
+mostrar();
+window.scrollTo(0, 0);
 }
 
 function limpar() {
-  if (!confirm("Apagar os números e começar novo jogo? A lista de jogadores fica.")) return;
-  dados = { A: {}, B: {}, nomeA: dados.nomeA, nomeB: dados.nomeB, data: "",
-            jog: dados.jog.map(j => ({ n: j.n, min: 0, s: {} })) };
-  document.getElementById("dataJogo").value = "";
-  guardar();
-  escolher(eq);
+if (!confirm("Apagar os números e começar novo jogo? A lista de jogadores fica.")) return;
+dados = { A: {}, B: {}, nomeA: dados.nomeA, nomeB: dados.nomeB, data: "", hist: [],
+jog: dados.jog.map(j => ({ n: j.n, min: 0, s: {} })) };
+document.getElementById("dataJogo").value = "";
+guardar();
+escolher(eq);
 }
 
 document.getElementById("dataJogo").value = dados.data || "";
