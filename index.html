@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Estatísticas</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #111; color: #fff; padding-bottom: 90px; }
+  .tabs { display: flex; position: sticky; top: 0; z-index: 5; }
+  .tabs button { flex: 1; height: 64px; border: 4px solid #111; font-size: 20px; font-weight: 800; color: #fff; opacity: .4; }
+  .tabs button.on { opacity: 1; border-color: #fff; }
+  #bA { background: #2563eb; } #bB { background: #dc2626; }
+  .lista { padding: 8px; }
+  .linha { display: flex; align-items: center; gap: 8px; background: #222; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
+  .nome { flex: 1; font-size: 16px; }
+  .num { width: 46px; text-align: center; font-size: 30px; font-weight: 800; }
+  .linha button { width: 56px; height: 56px; border: none; border-radius: 12px; font-size: 30px; font-weight: 800; color: #fff; background: #444; }
+  .linha .mais { background: var(--cor); }
+  body { --cor: #2563eb; } body.B { --cor: #dc2626; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 10px; background: #111; border-top: 1px solid #333; }
+  footer button { flex: 1; height: 50px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff; background: #334155; }
+  footer .danger { background: #7f1d1d; }
+  #resumo { display: none; padding: 8px; }
+  .dados { display: grid; gap: 8px; margin-bottom: 12px; }
+  .dados label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
+  .dados input { width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 16px; background: #222; color: #fff; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pdf { width: 100%; height: 50px; margin: 8px 0 12px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-size: 16px; font-weight: 700; }
+  .cabecalho { display: none; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 10px 6px; border-bottom: 1px solid #333; text-align: center; font-size: 16px; }
+  td:first-child, th:first-child { text-align: left; }
+  th:nth-child(2) { color: #60a5fa; } th:nth-child(3) { color: #f87171; }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .tabs, .lista, footer, .dados, .pdf { display: none !important; }
+    #resumo { display: block !important; padding: 0; }
+    .cabecalho { display: block; text-align: center; margin-bottom: 16px; }
+    .cabecalho h1 { font-size: 22px; margin: 0 0 4px; }
+    .cabecalho p { margin: 0; font-size: 14px; color: #444; }
+    td, th { border-bottom: 1px solid #bbb; color: #000 !important; }
+    th { border-bottom: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs">
+  <button id="bA" class="on" onclick="escolher('A')">EQUIPA A</button>
+  <button id="bB" onclick="escolher('B')">EQUIPA B</button>
+</div>
+
+<div class="lista" id="lista"></div>
+
+<div id="resumo">
+  <div class="dados">
+    <div>
+      <label for="dataJogo">Data do jogo</label>
+      <input type="date" id="dataJogo" oninput="mudouDados()">
+    </div>
+    <div class="dois">
+      <div>
+        <label for="nomeA">Nome equipa A</label>
+        <input type="text" id="nomeA" placeholder="Equipa A" oninput="mudouDados()">
+      </div>
+      <div>
+        <label for="nomeB">Nome equipa B</label>
+        <input type="text" id="nomeB" placeholder="Equipa B" oninput="mudouDados()">
+      </div>
+    </div>
+  </div>
+  <button class="pdf" onclick="window.print()">Exportar PDF</button>
+
+  <div class="cabecalho" id="cabecalho"></div>
+  <table id="tabela"></table>
+</div>
+
+<footer>
+  <button id="btnResumo" onclick="alternarResumo()">Resumo</button>
+  <button class="danger" onclick="limpar()">Novo jogo</button>
+</footer>
+
+<script>
+const ITENS = [
+  ["remates", "Remates"],
+  ["enquadrados", "Remates enquadrados"],
+  ["dentro", "Remate dentro da área"],
+  ["fora", "Remate fora da área"],
+  ["cantoDir", "Canto direito"],
+  ["cantoEsq", "Canto esquerdo"],
+  ["cruzDir", "Cruzamento direito"],
+  ["cruzEsq", "Cruzamento esquerdo"],
+  ["faltaOf", "Falta meio campo ofensivo"],
+  ["faltaDef", "Falta meio campo defensivo"],
+  ["livreDir", "Livre direito"],
+  ["livreCen", "Livre centro"],
+  ["livreEsq", "Livre esquerdo"],
+  ["foraJogo", "Fora de jogo"],
+  ["amarelo", "Cartão amarelo"],
+  ["vermelho", "Cartão vermelho"],
+  ["duelos", "Duelos ganhos"]
+];
+
+// estes três também somam nos remates totais
+const SOMAM_REMATES = ["enquadrados", "dentro", "fora"];
+
+const CHAVE = "stats_simples_v3";
+let dados = JSON.parse(localStorage.getItem(CHAVE) || "null") || { A: {}, B: {}, nomeA: "", nomeB: "", data: "" };
+let eq = "A";
+let resumoAberto = false;
+
+function guardar() { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
+function nomeDe(e) { return dados["nome" + e] || ("Equipa " + e); }
+
+function desenhar() {
+  const l = document.getElementById("lista");
+  l.innerHTML = "";
+  ITENS.forEach(([id, nome]) => {
+    const d = document.createElement("div");
+    d.className = "linha";
+    d.innerHTML = `<div class="nome">${nome}</div>
+      <button onclick="mexer('${id}',-1)">−</button>
+      <div class="num" id="n_${id}">${dados[eq][id] || 0}</div>
+      <button class="mais" onclick="mexer('${id}',1)">+</button>`;
+    l.appendChild(d);
+  });
+}
+
+function somar(id, d) {
+  const antes = dados[eq][id] || 0;
+  const depois = Math.max(0, antes + d);
+  dados[eq][id] = depois;
+  document.getElementById("n_" + id).textContent = depois;
+  return depois - antes;
+}
+
+function mexer(id, d) {
+  const mudou = somar(id, d);
+  if (mudou !== 0 && SOMAM_REMATES.includes(id)) somar("remates", mudou);
+  guardar();
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+
+function atualizarTabs() {
+  document.getElementById("bA").textContent = nomeDe("A").toUpperCase();
+  document.getElementById("bB").textContent = nomeDe("B").toUpperCase();
+}
+
+function escolher(e) {
+  eq = e;
+  document.body.classList.toggle("B", e === "B");
+  document.getElementById("bA").classList.toggle("on", e === "A");
+  document.getElementById("bB").classList.toggle("on", e === "B");
+  if (resumoAberto) alternarResumo();
+  desenhar();
+}
+
+function dataBonita(iso) {
+  if (!iso) return "";
+  const [a, m, d] = iso.split("-");
+  return d + "/" + m + "/" + a;
+}
+
+function desenharResumo() {
+  const data = dataBonita(dados.data);
+  document.getElementById("cabecalho").innerHTML =
+    `<h1>${nomeDe("A")} vs ${nomeDe("B")}</h1>` + (data ? `<p>${data}</p>` : "");
+  let h = `<tr><th></th><th>${nomeDe("A")}</th><th>${nomeDe("B")}</th></tr>`;
+  ITENS.forEach(([id, nome]) => {
+    h += `<tr><td>${nome}</td><td>${dados.A[id] || 0}</td><td>${dados.B[id] || 0}</td></tr>`;
+  });
+  document.getElementById("tabela").innerHTML = h;
+}
+
+function mudouDados() {
+  dados.data = document.getElementById("dataJogo").value;
+  dados.nomeA = document.getElementById("nomeA").value.trim();
+  dados.nomeB = document.getElementById("nomeB").value.trim();
+  guardar();
+  atualizarTabs();
+  desenharResumo();
+}
+
+function alternarResumo() {
+  resumoAberto = !resumoAberto;
+  if (resumoAberto) desenharResumo();
+  document.getElementById("lista").style.display = resumoAberto ? "none" : "block";
+  document.getElementById("resumo").style.display = resumoAberto ? "block" : "none";
+  document.getElementById("btnResumo").textContent = resumoAberto ? "Voltar" : "Resumo";
+  window.scrollTo(0, 0);
+}
+
+function limpar() {
+  if (!confirm("Apagar os números e começar novo jogo?")) return;
+  dados = { A: {}, B: {}, nomeA: dados.nomeA, nomeB: dados.nomeB, data: "" };
+  document.getElementById("dataJogo").value = "";
+  guardar();
+  if (resumoAberto) alternarResumo();
+  desenhar();
+}
+
+document.getElementById("dataJogo").value = dados.data || "";
+document.getElementById("nomeA").value = dados.nomeA || "";
+document.getElementById("nomeB").value = dados.nomeB || "";
+atualizarTabs();
+desenhar();
+</script>
+</body>
+</html>
