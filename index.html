@@ -113,7 +113,6 @@
 <script>
 const ITENS = [
   ["remates", "Remates"],
-  ["enquadrados", "Remates enquadrados"],
   ["dentro", "Remate dentro da área"],
   ["fora", "Remate fora da área"],
   ["cantoDir", "Canto direito"],
@@ -150,13 +149,13 @@ const JITENS = [
 // o que soma automaticamente na Equipa A quando se regista no jogador
 const PARA_EQUIPA = {
   amarelo: ["amarelo"], vermelho: ["vermelho"],
-  baliza: ["enquadrados", "remates"], foraR: ["remates"],
+  baliza: ["remates"], foraR: ["remates"],
   crzOk: ["cruzDir"], crzKo: ["cruzEsq"],
   fGanha: ["faltaOf"], fCom: ["faltaDef"],
   recup: ["recup"], duelos: ["duelos"]
 };
-// estes três também somam nos remates totais
-const SOMAM_REMATES = ["enquadrados", "dentro", "fora"];
+// estes dois também somam nos remates totais
+const SOMAM_REMATES = ["dentro", "fora"];
 
 const CHAVE = "stats_simples_v3";
 let dados = JSON.parse(localStorage.getItem(CHAVE) || "null") || { A: {}, B: {}, nomeA: "", nomeB: "", data: "" };
