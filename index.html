@@ -193,8 +193,10 @@ function somarEq(e, id, d) {
 function mexer(id, d) {
   const mudou = somarEq(eq, id, d);
   if (mudou !== 0 && SOMAM_REMATES.includes(id)) somarEq(eq, "remates", mudou);
-  // falta cometida por uma equipa = falta sofrida pela outra
-  if (mudou !== 0 && id === "faltaDef") somarEq(eq === "A" ? "B" : "A", "faltaOf", mudou);
+  // faltas: a cometida de uma equipa é a sofrida da outra, e vice-versa
+  const outra = eq === "A" ? "B" : "A";
+  if (mudou !== 0 && id === "faltaDef") somarEq(outra, "faltaOf", mudou);
+  if (mudou !== 0 && id === "faltaOf") somarEq(outra, "faltaDef", mudou);
   guardar();
   if (navigator.vibrate) navigator.vibrate(15);
 }
@@ -240,8 +242,9 @@ function mexerJ(id, d) {
   const mudou = depois - antes;
   j.s[id] = depois;
   if (mudou !== 0 && PARA_EQUIPA[id]) PARA_EQUIPA[id].forEach(t => somarEq("A", t, mudou));
-  // falta cometida pelo jogador = falta sofrida pela equipa B
+  // falta cometida pelo jogador = sofrida pela equipa B; falta ganha = cometida pela equipa B
   if (mudou !== 0 && id === "fCom") somarEq("B", "faltaOf", mudou);
+  if (mudou !== 0 && id === "fGanha") somarEq("B", "faltaDef", mudou);
   guardar();
   desenharJ();
   if (navigator.vibrate) navigator.vibrate(15);
