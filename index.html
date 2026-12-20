@@ -68,8 +68,8 @@
 </head>
 <body>
 <div class="tabs">
-  <button id="bA" class="on" onclick="escolher('A')">EQUIPA A</button>
-  <button id="bB" onclick="escolher('B')">EQUIPA B</button>
+  <button id="bA" class="on" onclick="escolher('A')">BEIRA-MAR</button>
+  <button id="bB" onclick="escolher('B')">FERMENTELOS</button>
   <button id="bJ" onclick="escolher('J')">JOGADORES</button>
 </div>
 
@@ -90,8 +90,8 @@
       <input type="date" id="dataJogo" oninput="mudouDados()">
     </div>
     <div class="dois">
-      <div><label for="nomeA">Nome equipa A</label><input type="text" id="nomeA" placeholder="Equipa A" oninput="mudouDados()"></div>
-      <div><label for="nomeB">Nome equipa B</label><input type="text" id="nomeB" placeholder="Equipa B" oninput="mudouDados()"></div>
+      <div><label for="nomeA">Nome equipa A</label><input type="text" id="nomeA" placeholder="Beira-Mar" oninput="mudouDados()"></div>
+      <div><label for="nomeB">Nome equipa B</label><input type="text" id="nomeB" placeholder="Fermentelos" oninput="mudouDados()"></div>
     </div>
   </div>
   <button class="pdf" onclick="window.print()">Exportar PDF</button>
@@ -111,6 +111,8 @@
 </footer>
 
 <script>
+const NOMES_PADRAO = { A: "Beira-Mar", B: "Fermentelos" };
+
 const ITENS = [
   ["remates", "Remates"],
   ["dentro", "Remate dentro da área"],
@@ -164,7 +166,7 @@ let eq = "A", sel = null, resumoAberto = false;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function guardar() { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
-function nomeDe(e) { return dados["nome" + e] || ("Equipa " + e); }
+function nomeDe(e) { return dados["nome" + e] || NOMES_PADRAO[e]; }
 
 /* ---------- equipas ---------- */
 function desenhar() {
