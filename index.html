@@ -118,10 +118,10 @@ const ITENS = [
   ["fora", "Remate fora da área"],
   ["cantoDir", "Canto direito"],
   ["cantoEsq", "Canto esquerdo"],
-  ["cruzDir", "Cruzamento direito"],
-  ["cruzEsq", "Cruzamento esquerdo"],
-  ["faltaOf", "Falta meio campo ofensivo"],
-  ["faltaDef", "Falta meio campo defensivo"],
+  ["cruzDir", "Cruzamento c/ sucesso"],
+  ["cruzEsq", "Cruzamento s/ sucesso"],
+  ["faltaOf", "Falta sofrida"],
+  ["faltaDef", "Falta cometida"],
   ["livreDir", "Livre direito"],
   ["livreCen", "Livre centro"],
   ["livreEsq", "Livre esquerdo"],
@@ -154,6 +154,8 @@ const JITENS = [
 const PARA_EQUIPA = {
   amarelo: ["amarelo"], vermelho: ["vermelho"],
   baliza: ["enquadrados", "remates"], foraR: ["remates"],
+  crzOk: ["cruzDir"], crzKo: ["cruzEsq"],
+  fGanha: ["faltaOf"], fCom: ["faltaDef"],
   recup: ["recup"], duelos: ["duelos"]
 };
 // estes três também somam nos remates totais
