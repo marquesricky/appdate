@@ -1,4 +1,3 @@
-<html>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,7 +6,7 @@
 <title>Estatísticas</title>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-input { user-select: text; -webkit-user-select: text; }
+input { user-select: text; -webkit-user-select: text; font-size: 16px; }
 body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #111; color: #fff; padding-bottom: 90px; --cor: #2563eb; }
 body.B { --cor: #dc2626; } body.J { --cor: #16a34a; }
 .tabs { display: flex; position: sticky; top: 0; z-index: 5; }
@@ -15,15 +14,17 @@ body.B { --cor: #dc2626; } body.J { --cor: #16a34a; }
 .tabs button.on { opacity: 1; border-color: #fff; }
 #bA { background: #2563eb; } #bB { background: #dc2626; } #bJ { background: #16a34a; }
 .lista, #jogadores { padding: 8px; }
-.grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.reg { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 46px; padding: 0 10px; border: none; border-radius: 10px; background: var(--cor); color: #fff; font-size: 13px; font-weight: 700; text-align: left; line-height: 1.1; }
-.reg:active { filter: brightness(1.3); transform: scale(.97); }
-.reg .n { min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: rgba(0,0,0,.35); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.grelha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.reg { position: relative; height: 74px; padding: 4px 2px; border: none; border-radius: 12px; background: var(--cor); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.reg:active { filter: brightness(1.3); transform: scale(.95); }
+.reg .ic { font-size: 26px; line-height: 1; }
+.reg .t { font-size: 10px; font-weight: 700; line-height: 1.05; opacity: .9; text-align: center; }
+.reg .n { position: absolute; top: 3px; right: 4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: rgba(0,0,0,.45); font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.cartao { display: inline-block; width: 16px; height: 22px; border-radius: 3px; }
 footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 10px; background: #111; border-top: 1px solid #333; }
 footer button { flex: 1; height: 50px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; color: #fff; background: #334155; }
 footer .desf { background: #b45309; }
 footer .danger { background: #7f1d1d; }
-input { font-size: 16px; }
 .add { display: flex; gap: 8px; margin-bottom: 10px; }
 .add input { flex: 1; min-width: 0; padding: 12px; border-radius: 10px; border: none; background: #222; color: #fff; }
 .add button, .peq { padding: 0 16px; height: 46px; border: none; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; font-size: 15px; }
@@ -116,39 +117,43 @@ th { border-bottom: 2px solid #000; }
 <script>
 const NOMES_PADRAO = { A: "Beira-Mar", B: "Fermentelos" };
 
+const AM = '<span class="cartao" style="background:#facc15"></span>';
+const VM = '<span class="cartao" style="background:#ef4444"></span>';
+
+// [id, nome, símbolo]
 const ITENS = [
-["remates", "Remates"],
-["dentro", "Remate dentro da área"],
-["fora", "Remate fora da área"],
-["cantoDir", "Canto direito"],
-["cantoEsq", "Canto esquerdo"],
-["cruzDir", "Cruzamento c/ sucesso"],
-["cruzEsq", "Cruzamento s/ sucesso"],
-["faltaOf", "Falta sofrida"],
-["faltaDef", "Falta cometida"],
-["foraJogo", "Fora de jogo"],
-["amarelo", "Cartão amarelo"],
-["vermelho", "Cartão vermelho"],
-["recup", "Recuperações de bola"],
-["duelos", "Duelos ganhos"]
+["remates", "Remates", "⚽"],
+["dentro", "Remate dentro da área", "🎯"],
+["fora", "Remate fora da área", "↗️"],
+["cantoDir", "Canto direito", "🚩➡️"],
+["cantoEsq", "Canto esquerdo", "⬅️🚩"],
+["cruzDir", "Cruzamento c/ sucesso", "✅"],
+["cruzEsq", "Cruzamento s/ sucesso", "❌"],
+["faltaOf", "Falta sofrida", "🤕"],
+["faltaDef", "Falta cometida", "✋"],
+["foraJogo", "Fora de jogo", "🚫"],
+["amarelo", "Cartão amarelo", AM],
+["vermelho", "Cartão vermelho", VM],
+["recup", "Recuperações de bola", "🔄"],
+["duelos", "Duelos ganhos", "💪"]
 ];
 
-// [id, nome, abreviatura para a tabela]
+// [id, nome, abreviatura para a tabela, símbolo]
 const JITENS = [
-["golos", "Golos", "G"],
-["assist", "Assistências", "A"],
-["amarelo", "Cartão amarelo", "CA"],
-["vermelho", "Cartão vermelho", "CV"],
-["baliza", "Remates à baliza", "RB"],
-["foraR", "Remates para fora", "RF"],
-["crzOk", "Cruzamentos com sucesso", "C+"],
-["crzKo", "Cruzamentos sem sucesso", "C-"],
-["fGanha", "Faltas ganhas", "FG"],
-["fCom", "Faltas cometidas", "FC"],
-["recup", "Recuperações de bola", "Rec"],
-["perdas", "Perdas de bola", "Per"],
-["desarmes", "Desarmes ganhos", "Des"],
-["duelos", "Duelos ganhos", "Due"]
+["golos", "Golos", "G", "🥅"],
+["assist", "Assistências", "A", "🅰️"],
+["amarelo", "Cartão amarelo", "CA", AM],
+["vermelho", "Cartão vermelho", "CV", VM],
+["baliza", "Remates à baliza", "RB", "🎯"],
+["foraR", "Remates para fora", "RF", "↗️"],
+["crzOk", "Cruzamentos com sucesso", "C+", "✅"],
+["crzKo", "Cruzamentos sem sucesso", "C-", "❌"],
+["fGanha", "Faltas ganhas", "FG", "🤕"],
+["fCom", "Faltas cometidas", "FC", "✋"],
+["recup", "Recuperações de bola", "Rec", "🔄"],
+["perdas", "Perdas de bola", "Per", "📉"],
+["desarmes", "Desarmes ganhos", "Des", "🦶"],
+["duelos", "Duelos ganhos", "Due", "💪"]
 ];
 
 // o que soma automaticamente na Equipa A quando se regista no jogador
@@ -201,19 +206,16 @@ if (navigator.vibrate) navigator.vibrate(30);
 
 function refrescar() {
 if (eq === "J") desenharJ(); else desenhar();
-atualizarDesf();
 }
 
 function atualizarDesf() {
-const b = document.getElementById("btnDesf");
-b.style.opacity = dados.hist.length ? 1 : .4;
+document.getElementById("btnDesf").style.opacity = dados.hist.length ? 1 : .4;
 }
 
 /* ---------- equipas ---------- */
 function desenhar() {
-const l = document.getElementById("lista");
-l.innerHTML = `<div class="grelha">` + ITENS.map(([id, nome]) =>
-`<button class="reg" onclick="tocar('${id}')"><span>${nome}</span><span class="n">${dados[eq][id] || 0}</span></button>`
+document.getElementById("lista").innerHTML = `<div class="grelha">` + ITENS.map(([id, nome, ic]) =>
+`<button class="reg" onclick="tocar('${id}')"><span class="n">${dados[eq][id] || 0}</span><span class="ic">${ic}</span><span class="t">${nome}</span></button>`
 ).join("") + `</div>`;
 atualizarDesf();
 }
@@ -257,8 +259,8 @@ const j = dados.jog[sel];
 h += `<div class="cab"><b>${esc(j.n)}</b>
 <label for="minJ">Minutos</label><input type="number" inputmode="numeric" min="0" id="minJ" value="${j.min || 0}" oninput="mudarMin(this.value)">
 <button class="peq red" onclick="removerJ()">Remover</button></div>`;
-h += `<div class="grelha">` + JITENS.map(([id, nome]) =>
-`<button class="reg" onclick="tocarJ('${id}')"><span>${nome}</span><span class="n">${j.s[id] || 0}</span></button>`
+h += `<div class="grelha">` + JITENS.map(([id, nome, ab, ic]) =>
+`<button class="reg" onclick="tocarJ('${id}')"><span class="n">${j.s[id] || 0}</span><span class="ic">${ic}</span><span class="t">${nome}</span></button>`
 ).join("") + `</div>`;
 } else {
 h += `<div class="vazio">Carrega num jogador para registar.</div>`;
@@ -311,7 +313,7 @@ document.body.classList.toggle("B", e === "B");
 document.body.classList.toggle("J", e === "J");
 ["A", "B", "J"].forEach(x => document.getElementById("b" + x).classList.toggle("on", x === e));
 mostrar();
-if (e === "J") desenharJ(); else desenhar();
+refrescar();
 }
 
 function dataBonita(iso) {
